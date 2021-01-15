@@ -150,6 +150,48 @@ private fun setDepthViews(position: Int) {
 ```
 <br>
 
+#### :heavy_check_mark: 각 깊이 단계에 일기 물방울 아이템 배치
+* 각 깊이 단계에 해당하는 일기 물방울 아이템을 배치하기 위해 `recyclerView`를 깊이 아이템 뷰에 사용하였습니다. (2중 리사이클러뷰)
+
+`ScrollGradientViewHolder.kt`
+```kotlin
+private fun setOvalRecyclerView(depth: Int, wholeDiaryList: List<ResponseDiaryList.Data>) {
+    val depthDiaryList = sortServerDiaryData(depth, wholeDiaryList)
+    viewBinding.recyclerViewOval.adapter = ScrollOvalAdapter(this, depthDiaryList)
+}
+```
+<br>
+
+#### :heavy_check_mark: 랜덤 x좌표에 물방울 아이템 배치
+* 서버에서 넘어오는 0~9의 랜덤값에 따른 x좌표에 물방울 아이템을 배치하였습니다.
+
+`ScrollOvalViewHolder.kt`
+```kotlin
+fun onBind(diaryData: ResponseDiaryList.Data) {
+    getItemAreaWidth()
+    setOvalXPosition(diaryData.position)
+    setDiaryData(diaryData)
+}
+
+private fun getItemAreaWidth() {
+    // (디바이스 너비 - 아이템 너비 - 좌우여백) / (한 행당 아이템 최대 개수 - 1)
+    val deviceWidthPixels = displayMetrics.widthPixels
+    val itemWidthPixels = ITEM_SIZE * displayMetrics.density
+    val horizontalMarginPixels = HORIZONTAL_MARGIN * 2 * displayMetrics.density
+    itemDistance =
+        (deviceWidthPixels.toFloat() - itemWidthPixels - horizontalMarginPixels) / (ITEM_AMOUNT - 1)
+}
+
+private fun setOvalXPosition(xPosition: Int) {
+    // itemDistance * 아이템 랜덤값 + 좌측 여백 px
+    val leftMargin = ((itemDistance * xPosition) + (HORIZONTAL_MARGIN * displayMetrics.density))
+    val layoutParams = viewBinding.imageButtonOval.layoutParams as ConstraintLayout.LayoutParams
+    layoutParams.marginStart = leftMargin.toInt()
+    viewBinding.imageButtonOval.layoutParams = layoutParams
+}
+```
+<br>
+
 #### :heavy_check_mark: 스와이프 아이콘 상태 전환
 * 스크롤 중에는 스와이프 아이콘이 보이지 않다가 스크롤을 멈췄을 때 스와이프 아이콘이 보여집니다.
 
@@ -163,6 +205,50 @@ private val scrollListener = object : RecyclerView.OnScrollListener() {
             SCROLL_STATE_IDLE -> fadeInSwipeImage()
             SCROLL_STATE_DRAGGING -> fadeOutSwipeImage()
         }
+    }
+}
+
+private fun fadeInSwipeUpImage() {
+    viewBinding.imageViewSwipeUp.apply {
+        visibility = View.VISIBLE
+        alpha = 0f
+        animate()
+            .alpha(1f)
+            .setDuration(resources.getInteger(android.R.integer.config_longAnimTime).toLong())
+            .setListener(null)
+    }
+}
+
+private fun fadeOutSwipeUpImage() {
+    viewBinding.imageViewSwipeUp.apply {
+        visibility = View.VISIBLE
+        alpha = 1f
+        animate()
+            .alpha(0f)
+            .setDuration(resources.getInteger(android.R.integer.config_longAnimTime).toLong())
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    viewBinding.viewLoading.visibility = View.INVISIBLE
+                }
+            })
+    }
+}
+```
+<br>
+
+#### :heavy_check_mark: Refresh server data
+* 일기 수정 후 다시 스크롤 뷰로 돌아왔을 경우 데이터를 다시 로드한 후 해당 깊이를 보여줍니다.
+
+`ScrollFragment.kt`
+```kotlin
+override fun onResume() {
+    super.onResume()
+    if(IS_EDITED) {
+        setLoadingViewBackground()
+        viewBinding.recyclerViewGradient.adapter!!.notifyDataSetChanged()
+        viewBinding.recyclerViewGradient.scrollToPosition(EDITED_DEPTH + 1)
+        fadeOutLoadingView()
+        IS_EDITED = false
     }
 }
 ```
