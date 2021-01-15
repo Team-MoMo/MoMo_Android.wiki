@@ -6,15 +6,14 @@
 -키보드와 토글
 
 1. 화면 넘어간 처음 상태: 키보드가 비생성 상태(Toggle 펼쳐짐)
+2. EditText 영역 터치: 무조건 키보드 생성
+3. 키보드 생성 상태: Toggle이 접혀져 문장 내용이 가려진다.
+4. 키보드 비생성 상태: Toggle이 펼쳐져 문장 내용이 보인다.
+5. 키보드 생성 여부와 별개로 토글 버튼을 사용해 문장을 접고 펼 수 있다.
 
-1. EditText 영역 터치: 무조건 키보드 생성
-2. 키보드 생성 상태: Toggle이 접혀져 문장 내용이 가려진다.
-3. 키보드 비생성 상태: Toggle이 펼쳐져 문장 내용이 보인다.
-4. 키보드 생성 여부와 별개로 토글 버튼을 사용해 문장을 접고 펼 수 있다.
+[1, 4]<img src="https://user-images.githubusercontent.com/53042824/104730036-b1792580-577c-11eb-9775-bcd8bebe3547.jpg" width="30%"> [2,3] <img src="https://user-images.githubusercontent.com/53042824/104730046-b2aa5280-577c-11eb-88ee-2e366fd764e9.jpg" width="30%">
 
-[1, 3]<img src="https://user-images.githubusercontent.com/53042824/104730036-b1792580-577c-11eb-9775-bcd8bebe3547.jpg" width="30%"> [2] <img src="https://user-images.githubusercontent.com/53042824/104730046-b2aa5280-577c-11eb-88ee-2e366fd764e9.jpg" width="30%">
-
-[4]<img src="https://user-images.githubusercontent.com/53042824/104730047-b342e900-577c-11eb-9e1b-f91b1781373a.jpg" width="30%">
+[5]<img src="https://user-images.githubusercontent.com/53042824/104730047-b342e900-577c-11eb-9e1b-f91b1781373a.jpg" width="30%">
 
 
 
