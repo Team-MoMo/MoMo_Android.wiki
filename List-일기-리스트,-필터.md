@@ -180,7 +180,7 @@ private fun loadListData(data: List<ListData>) {
 
 <br><br>
 
-> #### customUnderLineTextView로 textColor와 다른 색상의 밑줄 생성
+> #### customUnderLineTextView로 textColor와 다른 색상의 밑줄 생성 및 text ellipsize
 
 ##### UnderlineTextView.kt
 
