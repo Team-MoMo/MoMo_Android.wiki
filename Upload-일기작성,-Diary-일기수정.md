@@ -11,9 +11,9 @@
 4. 키보드 비생성 상태: Toggle이 펼쳐져 문장 내용이 보인다.
 5. 키보드 생성 여부와 별개로 토글 버튼을 사용해 문장을 접고 펼 수 있다.
 
-[1, 4]<img src="https://user-images.githubusercontent.com/53042824/104730036-b1792580-577c-11eb-9775-bcd8bebe3547.jpg" width="30%"> [2,3] <img src="https://user-images.githubusercontent.com/53042824/104730046-b2aa5280-577c-11eb-88ee-2e366fd764e9.jpg" width="30%">
+[1, 4]<img src="https://user-images.githubusercontent.com/53042824/104735615-23556d00-5785-11eb-8afe-89b154884f96.png" width="30%"> [2,3] <img src="https://user-images.githubusercontent.com/53042824/104735623-24869a00-5785-11eb-8ad0-e75941d621b6.png" width="30%">
 
-[5]<img src="https://user-images.githubusercontent.com/53042824/104730047-b342e900-577c-11eb-9e1b-f91b1781373a.jpg" width="30%">
+[5]<img src="https://user-images.githubusercontent.com/53042824/104735631-26505d80-5785-11eb-8569-c71f7804dcd3.png" width="30%">
 
 
 
@@ -23,13 +23,13 @@
 
 EditText에 내용이 없을 때는 이전 Activity로 넘어가고, EditText에 내용이 있다면 내용이 저장되지 않는다는 경고 모달이 발생한다.
 
-<img src="https://user-images.githubusercontent.com/53042824/104730044-b2aa5280-577c-11eb-885a-36e20b190ec8.jpg" width="30%">
+<img src="https://user-images.githubusercontent.com/53042824/104735630-26505d80-5785-11eb-917d-411338abfe6c.png" width="30%">
 
 
 
 -내용이 없는 상태에서 다음을 누르면 토스트 메세지 발생
 
-<img src="https://user-images.githubusercontent.com/53042824/104730042-b211bc00-577c-11eb-8c3b-c45bfc22e19d.jpg" width="20%">
+<img src="https://user-images.githubusercontent.com/53042824/104735627-251f3080-5785-11eb-8bcc-f9a28bcf42c4.png" width="30%">
 
 - Toggle Button 구현
 
