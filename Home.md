@@ -76,6 +76,6 @@
 
 <br>
 
-* [CoordinatorLayout & CollapsingToolbarLayout](https://github.com/Team-MoMo/MoMo_Android/wiki/CoordinatorLayout-&-CollapsingToolbarLayout)
+* [CoordinatorLayout & CollapsingToolbarLayout (A-2 5번)](https://github.com/Team-MoMo/MoMo_Android/wiki/CoordinatorLayout-&-CollapsingToolbarLayout)
 
 ![ezgif com-gif-maker (23)](https://user-images.githubusercontent.com/52772787/104740907-d759f680-578b-11eb-937a-972f55de286c.gif)
