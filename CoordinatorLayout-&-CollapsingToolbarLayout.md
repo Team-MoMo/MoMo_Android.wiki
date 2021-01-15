@@ -1,12 +1,14 @@
 <br>
 
- #### **💻 CoordinatorLayout & CollapsingToolbarLayout 사용 이유 및 코드 (A-2 5번) **
+ #### 💻 CoordinatorLayout & CollapsingToolbarLayout 사용 이유 및 코드 (A-2 5번)
 
  <br>
  
  > ##### CoordinatorLayout, CollapsingToobar 사용 코드
 
  ##### activity_list.xml
+
+##### [해당 xml 파일로 이동 ☁](https://github.com/Team-MoMo/MoMo_Android/blob/develop/app/src/main/res/layout/activity_list.xml)
 
 ```kotlin
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
