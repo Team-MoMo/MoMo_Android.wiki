@@ -65,7 +65,7 @@ private fun postLogin() {
 }
 ```
 
-# Sign 회원가입
+# 회원가입
 
 ![image](https://user-images.githubusercontent.com/38918396/104714287-61906380-5768-11eb-91d9-e14f1afbd4c5.png)
 
