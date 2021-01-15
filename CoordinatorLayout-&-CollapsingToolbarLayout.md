@@ -1,6 +1,6 @@
 <br>
 
- #### **💻 CoordinatorLayout & CollapsingToolbarLayout 사용 이유 및 코드**
+ #### **💻 CoordinatorLayout & CollapsingToolbarLayout 사용 이유 및 코드 (A-2 5번) **
 
  <br>
  
