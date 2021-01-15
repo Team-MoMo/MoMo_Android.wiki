@@ -2,7 +2,7 @@
 
 - 선택한 감정에 대한 3가지 문장을 보여주는 뷰. 해당 날짜와 앞서 선택한 감정을 보여줌.
 
-<img src="https://user-images.githubusercontent.com/53042824/104729121-4e3ac380-577b-11eb-9b3e-6dbfe3dd2567.png" width="40%">
+<img src="https://user-images.githubusercontent.com/53042824/104734623-e046ca00-5783-11eb-8b44-21266c72c8ca.png" width="40%">
 
 
 
