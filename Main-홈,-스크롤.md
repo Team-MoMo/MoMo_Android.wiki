@@ -26,6 +26,27 @@
 <br>
 
 ## :fire: HomeFragment
+
+#### :heavy_check_mark: Day & Night mode
+* 현재 시간을 바탕으로 06:00 ~ 18:59 까지는 Day mode, <br>
+그 이외의 시간에는 Night mode의 UI를 보여줍니다.
+
+`HomeFragment.kt`
+```kotlin
+private fun setDayNightStatus() {
+    val currentHourDay = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) // 24시간 포맷
+    if (currentHourDay in 6..18) { // 06:00 ~ 18:59
+        setDayView()
+        isDay = true
+    } else {
+        setNightView()
+        isDay = false
+    }
+    setLoadingViewBackground()
+}
+```
+<br>
+
 #### :heavy_check_mark: Empty & Diary view
 * 사용자가 현재 일자에 업로드한 일기가 없을 경우, 비어있는 홈 화면을 보여주고 <br>
 현재 일자에 이미 일기를 업로드했을 경우 해당 일기 정보를 보여줍니다.
@@ -48,26 +69,6 @@ private fun setServerDiaryData(diaryList: List<ResponseDiaryList.Data>) {
         }
     }
     fadeOutLoadingView()
-}
-```
-<br>
-
-#### :heavy_check_mark: Day & Night mode
-* 현재 시간을 바탕으로 06:00 ~ 18:59 까지는 Day mode, <br>
-그 이외의 시간에는 Night mode의 UI를 보여줍니다.
-
-`HomeFragment.kt`
-```kotlin
-private fun setDayNightStatus() {
-    val currentHourDay = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) // 24시간 포맷
-    if (currentHourDay in 6..18) { // 06:00 ~ 18:59
-        setDayView()
-        isDay = true
-    } else {
-        setNightView()
-        isDay = false
-    }
-    setLoadingViewBackground()
 }
 ```
 <br>
@@ -192,13 +193,19 @@ private fun setOvalXPosition(xPosition: Int) {
 ```
 <br>
 
-#### :heavy_check_mark: 스와이프 아이콘 상태 전환
+#### :heavy_check_mark: 스크롤에 따른 리소스 상태 설정
 * 스크롤 중에는 스와이프 아이콘이 보이지 않다가 스크롤을 멈췄을 때 스와이프 아이콘이 보여집니다.
 
 `ScrollFragment.kt`
 ```kotlin
 private val scrollListener = object : RecyclerView.OnScrollListener() {
     @RequiresApi(Build.VERSION_CODES.N)
+    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+        super.onScrolled(recyclerView, dx, dy)
+        val visibleItemPosition = getVisibleItemPosition()
+        checkHomeButtonStatus(visibleItemPosition)
+        updateVerticalSeekBar(visibleItemPosition)
+    }
     override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
         super.onScrollStateChanged(recyclerView, newState)
         when (newState) {
@@ -231,6 +238,64 @@ private fun fadeOutSwipeUpImage() {
                     viewBinding.viewLoading.visibility = View.INVISIBLE
                 }
             })
+    }
+}
+```
+<br>
+
+* 스크롤 시, 현재 보여지는 `recyclerView` itemPosition에 따라 우측의 `seekBar`가 이동합니다.
+
+`ScrollFragment.kt`
+```kotlin
+@RequiresApi(Build.VERSION_CODES.N)
+private fun updateVerticalSeekBar(visibleItemPosition: Int) {
+    when (visibleItemPosition) {
+        0 -> {}
+        else -> {
+            ObjectAnimator
+                .ofInt(
+                    viewBinding.verticalSeekBarDepth,
+                    "progress",
+                    (visibleItemPosition - 1) * 80
+                )
+                .setDuration(1000)
+                .start()
+        }
+    }
+}
+```
+<br>
+
+#### :heavy_check_mark: Scroll to top
+* 스크롤 뷰에서 홈 버튼을 눌렀을 경우 아이템 0번째 포지션까지 스크롤이 된 후 홈 화면으로 이동합니다.
+
+`ScrollFragment.kt`
+```kotlin
+private val fragmentOnClickListener = View.OnClickListener {
+    viewBinding.apply {
+        when (it.id) {
+            imageButtonMy.id -> setIntentToSettingActivity()
+            imageButtonCalendar.id -> setIntentToDatePicker()
+            imageButtonHome.id -> scrollToTop()
+            imageButtonUpload.id -> setIntentToUploadActivity()
+            imageButtonList.id -> setIntentToListActivity()
+        }
+    }
+}
+
+private fun scrollToTop() {
+    if (getVisibleItemPosition() == 0) {
+        requireActivity().onBackPressed()
+    }
+    viewBinding.recyclerViewGradient.smoothScrollToPosition(0)
+    isHomeButtonClicked = true
+}
+
+private fun checkHomeButtonStatus(visibleItemPosition: Int) {
+    if (visibleItemPosition == 0 && isHomeButtonClicked) {
+        IS_FROM_SCROLL = true
+        requireActivity().onBackPressed()
+        isHomeButtonClicked = false
     }
 }
 ```
